@@ -1,0 +1,251 @@
+/* THEME — edit these global custom properties to restyle the whole site.
+   The remaining sections consume these values. See DESIGN.md for examples. */
+:root {
+  /* Surfaces and ink. Set each foreground together with its background. */
+  --paper: #fcfbf7;
+  --surface: #eff2ea;
+  --ink: #1c2d27;
+  --muted: #47574e;
+  --accent: #284f40;
+  --accent-hover: #173c30;
+  --on-accent: #fcfbf7;
+  --on-accent-muted: #d3ddd4;
+  --rule: #c9d1c6;
+  --focus: #986016;
+  --focus-on-accent: #f3cb8b;
+
+  /* System fallbacks keep the page independent of font downloads. */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 0.99rem + 0.35vw, 1.25rem);
+  --text-name: clamp(1.65rem, 1.3rem + 0.7vw, 2.25rem);
+  --text-section: clamp(2.4rem, 1.75rem + 1.8vw, 3.75rem);
+  --text-hero: clamp(3.75rem, 2rem + 4.8vw, 6.75rem);
+  --text-brand: clamp(1.45rem, 1.25rem + 0.5vw, 1.85rem);
+  --weight-regular: 400;
+  --weight-action: 500;
+  --leading-body: 1.6;
+  --leading-heading: 1.04;
+  --leading-display: 0.96;
+  --tracking-display: -0.045em;
+  --tracking-label: 0.09em;
+  --hero-emphasis: italic;
+
+  /* A shared spacing scale, from inline details to full sections. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-pad: clamp(3rem, 6vw, 6rem);
+  --column-gap: clamp(2rem, 4vw, 4.5rem);
+  --nav-gap: clamp(var(--space-4), 3vw, var(--space-7));
+
+  /* Layout proportions and readable line lengths. */
+  --page-width: 80rem;
+  --intro-column: 0.88fr;
+  --photo-column: 1.12fr;
+  --heading-column: 0.85fr;
+  --detail-column: 2fr;
+  --hero-measure: 39ch;
+  --body-measure: 58ch;
+  --photo-ratio: 1.5;
+  --photo-ratio-small: 2;
+  --photo-position: 64% 22%;
+
+  /* Fine details shared by links, rules, controls, and the brand mark. */
+  --hairline: 1px;
+  --focus-width: 2px;
+  --focus-offset: 0.25rem;
+  --link-offset: 0.2em;
+  --control-radius: 0.125rem;
+  --hit-height: 2.75rem;
+  --mark-size: 1.18em;
+  --mark-stroke: 0.075em;
+  --mark-gap: 0.19em;
+}
+
+/* Foundations and shared layout */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-body);
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3, .wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-heading);
+}
+h1 { font-size: var(--text-hero); line-height: var(--leading-display); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-name); }
+p { max-inline-size: var(--body-measure); }
+address { font-style: normal; }
+a {
+  color: inherit;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: var(--link-offset);
+}
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+[id] { scroll-margin-block-start: var(--space-4); }
+.shell { inline-size: min(var(--page-width), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.band { padding-block: var(--section-pad); }
+.section-grid {
+  display: grid;
+  grid-template-columns: minmax(0, var(--heading-column)) minmax(0, var(--detail-column));
+  gap: var(--column-gap);
+}
+.section-intro p { margin-block-start: var(--space-4); color: var(--muted); }
+
+/* Masthead and native navigation */
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: var(--space-2) auto auto var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+.skip-link:focus { transform: none; }
+.masthead { border-block-end: var(--hairline) solid var(--rule); }
+.masthead-inner, .navigation, .wordmark, .footer-inner {
+  display: flex;
+  align-items: center;
+}
+.masthead-inner, .footer-inner { justify-content: space-between; gap: var(--space-4); }
+.masthead-inner { padding-block: var(--space-5); flex-wrap: wrap; }
+.wordmark { gap: var(--space-3); font-size: var(--text-brand); text-decoration: none; }
+/* Concentric open curves form the mark and inherit the theme accent. */
+.brand-mark, .brand-mark::before, .brand-mark::after {
+  border: var(--mark-stroke) solid var(--accent);
+  border-inline-end: 0;
+  border-radius: var(--mark-size) 0 0 var(--mark-size);
+}
+.brand-mark { position: relative; inline-size: var(--mark-size); block-size: var(--mark-size); }
+.brand-mark::before, .brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: var(--mark-gap) 0 var(--mark-gap) var(--mark-gap);
+}
+.brand-mark::after { inset: calc(2 * var(--mark-gap)) 0 calc(2 * var(--mark-gap)) calc(2 * var(--mark-gap)); }
+.navigation { gap: var(--nav-gap); flex-wrap: wrap; }
+.navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--hit-height);
+  font-size: var(--text-small);
+  font-weight: var(--weight-action);
+  text-decoration: none;
+}
+.navigation a:hover, .profile h3 a:hover { text-decoration: underline; }
+.navigation .contact-link {
+  padding-inline: var(--space-5);
+  border-radius: var(--control-radius);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.navigation .contact-link:hover { background: var(--accent-hover); }
+
+/* Firm introduction */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, var(--intro-column)) minmax(0, var(--photo-column));
+  align-items: center;
+  gap: var(--column-gap);
+  padding-block: var(--section-pad);
+}
+.hero h1 em { display: block; color: var(--accent); font-style: var(--hero-emphasis); }
+.lead {
+  margin-block-start: var(--space-5);
+  max-inline-size: var(--hero-measure);
+  color: var(--muted);
+  font-size: var(--text-lead);
+}
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-6);
+  color: var(--accent);
+  font-size: var(--text-small);
+}
+.hero-contact a { overflow-wrap: anywhere; }
+.hero-image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--photo-ratio);
+  object-fit: cover;
+  object-position: var(--photo-position);
+  background: var(--surface);
+}
+
+/* People and matters */
+.people { background: var(--surface); }
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--column-gap);
+}
+.profile, .matters-list li { border-block-start: var(--hairline) solid var(--rule); }
+.profile { padding-block-start: var(--space-4); }
+.role {
+  color: var(--accent);
+  font-size: var(--text-small);
+  font-weight: var(--weight-action);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.profile h3 { margin-block: var(--space-3); }
+.profile h3 a { text-decoration: none; }
+.profile h3 + p, .matters-list p { color: var(--muted); }
+.matters-list { padding: 0; list-style: none; }
+.matters-list li { padding-block: var(--space-5); }
+.matters-list li:last-child { padding-block-end: 0; }
+.matters-list p { margin-block-start: var(--space-2); }
+
+/* Contact and footer */
+.contact { background: var(--accent); color: var(--on-accent); }
+.contact .section-intro p, .contact-details button, #copy-status { color: var(--on-accent-muted); }
+.contact a:hover, .contact-details button:hover { color: var(--on-accent); }
+.contact :focus-visible { outline-color: var(--focus-on-accent); }
+.contact-details address { display: grid; justify-items: start; gap: var(--space-2); }
+.contact-details address a { font-size: var(--text-lead); overflow-wrap: anywhere; }
+.contact-details button {
+  margin-block-start: var(--space-3);
+  min-block-size: var(--hit-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-small);
+  text-decoration: underline;
+  text-underline-offset: var(--link-offset);
+  cursor: pointer;
+}
+#copy-status, .footer-inner { font-size: var(--text-small); }
+.footer-inner { padding-block: var(--space-5); color: var(--muted); flex-wrap: wrap; }
+
+/* Breakpoints live together. Native media queries require literal thresholds. */
+@media (max-width: 58rem) {
+  .section-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 46rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-image { aspect-ratio: var(--photo-ratio-small); }
+}
+@media (max-width: 36rem) {
+  .masthead-inner { padding-block: var(--space-4); gap: var(--space-2); }
+  .navigation { inline-size: 100%; justify-content: space-between; gap: var(--space-2); }
+  .profiles { grid-template-columns: minmax(0, 1fr); }
+}
