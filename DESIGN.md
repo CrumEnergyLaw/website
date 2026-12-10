@@ -1,44 +1,44 @@
 # Design and maintenance
 
-Make it easy for a prospective client to identify the practice, read about its people and work, and find the shared email or phone number. The opening section and contact section both offer direct contact links.
+The Firm landing page introduces managing partner Lisa Crum and gives visitors a short route to the team, services, and shared contact details. All four destinations have their own HTML document, title, and URL. Ordinary links support direct visits, bookmarking, keyboard navigation, and browser history with scripting disabled.
 
-## File map
+## Where to edit
 
-| File | Responsibility |
+| File | Content |
 | --- | --- |
-| [index.html](index.html) | Page content, section order, navigation, contact links, title, and search description |
-| [src/styles.css](src/styles.css) | Global theme, base elements, section layouts, and responsive rules |
-| [src/main.ts](src/main.ts) | Shows the copy-email button when the Clipboard API is available and reports the result |
-| [src/assets/](src/assets/) | Local media bundled by Vite |
-| [package.json](package.json) and [tsconfig.json](tsconfig.json) | Development commands, the two build dependencies, and strict TypeScript settings |
+| [index.html](index.html) | Firm overview, featured partner, and introductions to the three detail pages |
+| [about/index.html](about/index.html) | Firm background, team biographies, and working approach |
+| [services/index.html](services/index.html) | Practice areas and an illustrative matter for each |
+| [contact/index.html](contact/index.html) | Contact options and what to include in a first inquiry |
+| [src/shared/](src/shared/) | One header, footer, and email/phone block reused across pages |
+| [src/styles.css](src/styles.css) | All visual settings and responsive layouts |
+| [src/main.ts](src/main.ts) | Optional copy-email button on Contact Us |
+| [vite.config.ts](vite.config.ts) | Page list, navigation labels, and build-time HTML assembly |
 
-HTML is the source of truth. The complete page works with scripting disabled. Vite compiles the small TypeScript enhancement and bundles local assets. Commit the npm lockfile when changing dependencies so the next checkout can reproduce the build.
+Vite fills the `<!-- shared:header -->`, `<!-- shared:footer -->`, and `<!-- shared:contact -->` markers during development and production builds. The page list supplies the four build entries and marks the active link with `aria-current="page"`. The production output in `dist/` is ready to serve from a site root. Edit source files and rebuild to change it.
 
-## Change the theme
+## Global theme
 
-Edit the documented `:root` block at the top of `src/styles.css`. Every section uses the same properties. Keep new visual settings there and reference them with `var(...)` in the relevant rule.
+Edit `:root` at the top of the stylesheet. The component rules below use these properties on every page.
 
-| To change | Edit |
+| Change | Global properties |
 | --- | --- |
-| Brand color | `--accent` sets the mark, headline emphasis, contact button, and contact panel. Pair it with `--accent-hover`, `--on-accent`, and `--on-accent-muted`. |
-| Page palette | `--paper`, `--surface`, `--ink`, `--muted`, and `--rule`. The two focus colors cover light and accent surfaces. |
-| Typography | `--font-display` controls headings and the wordmark. `--font-body` controls prose, navigation, and buttons. The `--text-*`, `--leading-*`, and tracking properties control scale and rhythm. |
-| Space and width | `--gutter` sets outer margins, `--section-pad` sets section spacing, and `--page-width` caps the layout. Column proportions and text measures sit in the same group. |
-| Image crop and details | Use `--photo-ratio`, `--photo-ratio-small`, and `--photo-position` for framing. The final group controls rules, focus outlines, button corners, and the brand mark. |
+| Header and active link | `--masthead`, `--masthead-ink`, and `--masthead-secondary` set contrast. `--signal` sets the mark, active underline, and keyboard focus. The fin dimensions and angle shape the mark. |
+| Page palette | `--paper`, `--surface`, `--ink`, `--muted`, and `--rule`. Keep `--accent`, `--accent-hover`, and `--on-accent` legible together. |
+| Type | `--font-display` for headings, `--font-body` for prose and the wordmark, and `--font-utility` for navigation and role labels. The `--text-*`, leading, and tracking values control sizing and spacing. |
+| Layout | `--page-width`, `--gutter`, `--section-pad`, and `--column-gap` control the page grid. The photo variables set its crop and focal point. |
 
-For example, to switch all headings and the wordmark to Georgia, change the existing declaration to `--font-display: Georgia, serif;`. To use upright type in the hero, change `--hero-emphasis` to `normal`. Fonts resolve locally.
+For a sans-serif heading theme, set `--font-display: var(--font-body)`. To recolor the header accent, change `--signal` once. The mark and active link will follow. The final two media queries stack content at 48rem and give navigation its own row at 36rem.
 
-The media queries at the end of the file stack the section columns at 58rem, the hero at 46rem, and the profiles and navigation at 36rem. Edit the thresholds there because native media queries require literal values.
+## Common content changes
 
-## Edit the page
+- **Managing partner.** Change the landing introduction and full biography together. The “Read Lisa’s profile” link targets `/about/#lisa-crum`. The landscape illustrates the practice area.
+- **Team member.** Copy an article in the About page’s `.entries` and give it a unique ID. Preserve an existing ID when revising a bio so its bookmarked URL keeps working.
+- **Service or matter.** Copy a section in `.services`. Give the section and heading unique IDs, update `aria-labelledby`, and write a practice description and a concrete matter summary.
+- **Contact information.** Edit the visible text and the `mailto:` and `tel:` links in [src/shared/contact.html](src/shared/contact.html). Both Firm and Contact Us pick up the change. The copy button reads the displayed email address.
+- **Navigation.** Edit the `pages` array in the Vite config when a label or destination changes. Keep each destination’s HTML title, description, and links consistent.
 
-- **Person.** Copy a `.profile` article inside `#people`. Edit the role, name, and bio. Give the article a unique ID and match the name link to it, such as `id="sam-reed"` and `href="#sam-reed"`. Preserve published IDs when revising a bio so shared links keep working.
-- **Matter.** Copy one `li` in `.matters-list`. Give it a short title and one sentence describing the work. Once the firm supplies approved profiles and matters, update the corresponding “Illustrative” labels.
-- **Contact.** Replace the email and phone in both `#firm` and `#contact`, including visible text and `mailto:` or `tel:` destinations. Keep the telephone URI in international format. The copy button reads the visible address in `#firm-email`.
-- **Section.** Add a semantic `section` with a unique ID and labeled heading, then link to its ID from the main navigation. Reuse `.shell` for page width and `.band` for vertical spacing.
-- **Hero image.** Replace [transmission-ridge.webp](src/assets/transmission-ridge.webp) with a compressed local image. Update the image path, intrinsic dimensions, and alt text in HTML when they change.
-
-After editing, run `npm run build` and inspect the local production preview. At phone and desktop widths, check reading order, link targets, keyboard focus, and contrast on both light and dark surfaces.
+Run `npm run build` and check each URL with `npm run preview`. Review the active link, keyboard focus, profile anchors, and contact actions at phone and desktop widths. The biography and matter copy remains illustrative until the firm supplies its final text.
 
 <details>
 <summary>Hero image provenance</summary>
