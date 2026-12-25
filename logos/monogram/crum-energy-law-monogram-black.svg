@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="200" height="200" viewBox="-1.5 0 100 100"
+     fill="#000000" color="#000000" role="img" aria-labelledby="title">
+  <title id="title">Crum Energy Law · monogram</title>
+  <g id="secondary-logo">
+    <path id="outer-c"
+          d="M92 5V19H85.5L83.5 14.5L81.5 13H44Q20 13 20 38V62
+             Q20 87 44 87H81.5L83.5 85.5L85.5 80H92V95H41
+             Q5 95 5 59V41Q5 5 41 5Z"/>
+    <g id="inner-e">
+      <path id="leaf-terminal"
+            d="M44 26H57C68 26 77 23 92 23.5C88 34 78 39 64 35
+               Q72 30 81 27.5Q68 29 61 32H44Z"/>
+      <path id="crossbar"
+            d="M44 46.5H61L63 45L64 40H69V59H64L63 54L61 52.5H44Z"/>
+      <path id="shared-l" fill="currentColor"
+            d="M29 26H45V67H81L83 65L85.5 58H92V73H29V68.5
+               L34.5 68L36 66.5V32.5L34.5 31L29 30.5Z"/>
+    </g>
+  </g>
+</svg>

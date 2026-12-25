@@ -1,6 +1,6 @@
 # Crum Energy Law
 
-A lightweight website for Crum Energy Law, led by managing partner Lisa Crum. Firm, About, Services, and Contact Us are separate static HTML pages. Biographical copy, matter descriptions, and contact details are illustrative.
+A lightweight website for Crum Energy Law, led by managing partner Lisa Crum. The main navigation links to Firm, Attorney Profile, Practice Areas, and Contact. The footer links to draft terms and policies. Biographical copy, matter descriptions, and contact details are illustrative.
 
 ## Run locally
 

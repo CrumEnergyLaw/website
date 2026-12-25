@@ -3,12 +3,12 @@ import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
-// This list supplies both the production entry points and the four navigation links.
+// These pages appear in the main navigation. The legal page is linked from the footer.
 const pages = [
   { label: "Firm", url: "/" },
-  { label: "About", url: "/about/" },
-  { label: "Services", url: "/services/" },
-  { label: "Contact Us", url: "/contact/" },
+  { label: "Attorney Profile", url: "/about/" },
+  { label: "Practice Areas", url: "/services/" },
+  { label: "Contact", url: "/contact/" },
 ];
 const root = fileURLToPath(new URL(".", import.meta.url));
 const shared = fileURLToPath(new URL("./src/shared/", import.meta.url));
@@ -16,7 +16,7 @@ const shared = fileURLToPath(new URL("./src/shared/", import.meta.url));
 export default defineConfig({
   appType: "mpa",
   build: {
-    rolldownOptions: { input: pages.map(({ url }) => `.${url}index.html`) },
+    rolldownOptions: { input: [...pages.map(({ url }) => `.${url}index.html`), "./legal/index.html"] },
   },
   plugins: [{
     name: "shared-page-html",
@@ -29,7 +29,7 @@ export default defineConfig({
           return `<a href="${url}"${current}>${label}</a>`;
         });
         return html
-          .replace(/<!-- shared:(header|footer|contact) -->/g, (_, name: string) =>
+          .replace(/<!-- shared:(header|footer|contact|icons) -->/g, (_, name: string) =>
             readFileSync(`${shared}${name}.html`, "utf8"))
           .replace("<!-- page-links -->", links.join("\n        "));
       },

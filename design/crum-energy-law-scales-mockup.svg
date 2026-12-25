@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="568" viewBox="0 0 1040 568" role="img"
+     aria-labelledby="title description" fill="#19382f" color="#976140">
+  <title id="title">Crum Energy Law · scales and monogram study</title>
+  <desc id="description">The large logo combines level scales, a copper transmission
+    tower, and a leaf above the pivot. The compact logo has a rounded C around
+    an E with a copper L. Its upper and lower terminals share a common right edge.
+    The lower panels compare the monogram revisions and show three favicon sizes.</desc>
+  <defs>
+    <!-- Pine artwork inherits fill. Copper artwork inherits color. -->
+    <g id="scales-emblem">
+      <path id="leaf-finial"
+            d="M98 39C95 21 104 8 130 6C129 23 119 34 105 34
+               C108 27 114 20 121 15C110 21 103 30 100 40Z"/>
+      <g id="transmission-tower" fill="currentColor">
+        <path id="tower-frame" fill-rule="evenodd"
+              d="M97 35H103L110 94L127 137H117L114 130H86L83 137H73L90 94Z
+                 M100 58 96 87H104Z M100 93 92 102 100 110 108 102Z
+                 M90 108 84 126 96 115Z M110 108 104 115 116 126Z
+                 M100 119 93 125H107Z"/>
+        <path id="tower-crossarm"
+              d="M75 64H125L121 69H114L106 77H102L110 69H90L98 77H94L86 69H79Z"/>
+      </g>
+      <g id="balance">
+        <path id="balance-beam"
+              d="M27 48C50 58 72 56 97 41H103C128 56 150 58 173 48L176 54
+                 C148 67 125 61 100 49C75 61 52 67 24 54Z"/>
+        <path id="suspension" d="M5 96 29 52 53 96 M147 96 171 52 195 96"
+              fill="none" stroke="#19382f" stroke-width="2.7" stroke-linejoin="round"/>
+        <path id="scale-pans"
+              d="M3 94H55C52 105 42 112 29 112S6 105 3 94Z
+                 M145 94H197C194 105 184 112 171 112S148 105 145 94Z"/>
+        <path id="base" d="M71 134H129L135 141H65Z"/>
+      </g>
+    </g>
+
+    <!-- The upper leaf, the foot of the L and both C terminals finish at x=88. -->
+    <g id="e-bars">
+      <path id="leaf-terminal"
+            d="M38 26H57C67 26 74 22 88 23C86.5 34 76 41.5 59 37
+               C64 33 70 30 77 28C67 30.5 63 32 55 37H38Z"/>
+      <path id="straight-middle-bar" d="M38 45H72L68 55H38Z"/>
+    </g>
+    <g id="compact-logo">
+      <path id="outer-c"
+            d="M88 5 74.25 20H33Q20 20 20 33V67Q20 80 33 80H88L74.25 95H32
+               Q4 95 4 67V33Q4 5 32 5Z"/>
+      <use xlink:href="#e-bars"/>
+      <path id="copper-l" fill="currentColor" d="M26 26H39V64H88L82 74H35Q26 74 26 65Z"/>
+    </g>
+    <g id="previous-compact-logo">
+      <path d="M96 5 82.25 20H33Q20 20 20 33V67Q20 80 33 80H96L82.25 95H32
+               Q4 95 4 67V33Q4 5 32 5Z"/>
+      <use xlink:href="#e-bars"/>
+      <path fill="currentColor" d="M26 26H39V64H77L71 74H35Q26 74 26 65Z"/>
+    </g>
+    <g id="favicon">
+      <rect width="100" height="100" rx="18" fill="#19382f"/>
+      <use xlink:href="#compact-logo" transform="translate(10.44 7) scale(.86)"
+           fill="#fcfaf4" color="#dcae8c"/>
+    </g>
+  </defs>
+
+  <rect width="1040" height="568" fill="#faf8f2"/>
+  <rect x="666" width="374" height="354" fill="#19382f"/>
+  <path d="M0 354.5H1040M666.5 355V568" fill="none" stroke="#d4d7cb"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#526057">
+    <text x="34" y="39">Primary logo</text>
+    <text x="700" y="39" fill="#d2dfd3">Compact mark</text>
+    <text x="34" y="394">Terminal alignment</text>
+    <text x="700" y="394">Favicon sizes</text>
+  </g>
+
+  <g id="primary-logo">
+    <use xlink:href="#scales-emblem" transform="translate(207 52) scale(1.26)"/>
+    <text id="firm-name" x="333" y="296" text-anchor="middle" font-size="62"
+          font-family="Charter, 'Bitstream Charter', Georgia, serif"
+          letter-spacing="-1.2">Crum Energy Law</text>
+  </g>
+  <use xlink:href="#compact-logo" transform="translate(771.58 96) scale(1.77)"
+       fill="#fcfaf4" color="#dcae8c"/>
+
+  <g id="terminal-comparison">
+    <!-- The guides register to the tip of the E's leaf in both drawings. -->
+    <g transform="translate(126 413) scale(.93)">
+      <path d="M88 -3V104" fill="none" stroke="#a2aaa0" stroke-dasharray="2 3"/>
+      <use xlink:href="#previous-compact-logo"/>
+    </g>
+    <g transform="translate(449 413) scale(.93)">
+      <path d="M88 -3V104" fill="none" stroke="#a2aaa0" stroke-dasharray="2 3"/>
+      <use xlink:href="#compact-logo"/>
+    </g>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="16" text-anchor="middle">
+      <text x="172.5" y="539">Previous</text>
+      <text x="492" y="539">Aligned terminals</text>
+    </g>
+  </g>
+  <g id="favicon-sizes">
+    <use xlink:href="#favicon" transform="translate(746 454) scale(.16)"/>
+    <use xlink:href="#favicon" transform="translate(837 446) scale(.32)"/>
+    <use xlink:href="#favicon" transform="translate(928 438) scale(.48)"/>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="15" text-anchor="middle">
+      <text x="754" y="539">16 px</text>
+      <text x="853" y="539">32 px</text>
+      <text x="952" y="539">48 px</text>
+    </g>
+  </g>
+</svg>

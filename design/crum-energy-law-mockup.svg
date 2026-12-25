@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="546" viewBox="0 0 1040 546" role="img"
+     aria-labelledby="title description" fill="#19382f" color="#976140">
+  <title id="title">Crum Energy Law logo mockup</title>
+  <desc id="description">A rounded rectangular C encloses an E with a leaf-shaped
+    upper terminal. The copper upright and foot of the E form an L. The panel
+    shows the revised full logo, the compact mark on pine, a spacing comparison,
+    and favicon previews.</desc>
+  <defs>
+    <!-- Main artwork. The C and E inherit fill. The L inherits color. -->
+    <path id="c-revised"
+          d="M96 5 82.25 20H33Q20 20 20 33V67Q20 80 33 80H96L82.25 95H32
+             Q4 95 4 67V33Q4 5 32 5Z"/>
+    <path id="e-middle" d="M38 45H72L68 55H38Z"/>
+    <path id="leaf-revised"
+          d="M38 26H57C67 26 74 22 88 23C86.5 34 76 41.5 59 37
+             C64 33 70 30 77 28C67 30.5 63 32 55 37H38Z"/>
+    <path id="copper-l" fill="currentColor" d="M26 26H39V64H77L71 74H35Q26 74 26 65Z"/>
+    <g id="monogram">
+      <use xlink:href="#c-revised"/>
+      <use xlink:href="#leaf-revised"/>
+      <use xlink:href="#e-middle"/>
+      <use xlink:href="#copper-l"/>
+    </g>
+    <!-- Earlier drawing, retained only for the side-by-side comparison. -->
+    <g id="previous-monogram">
+      <path d="M96 5 85 17H32Q17 17 17 32V68Q17 83 32 83H96L85 95H32
+               Q4 95 4 67V33Q4 5 32 5Z"/>
+      <path d="M38 26H57C67 25 72 19 88 20C87 32 76 41 59 37
+               C64 33 70 29 77 26C66 29 64 30 55 37H38Z"/>
+      <use xlink:href="#e-middle"/>
+      <use xlink:href="#copper-l"/>
+    </g>
+    <g id="favicon">
+      <rect width="100" height="100" rx="18" fill="#19382f"/>
+      <use xlink:href="#monogram" transform="translate(7 7) scale(.86)"
+           fill="#fcfaf4" color="#dcae8c"/>
+    </g>
+  </defs>
+
+  <rect width="1040" height="546" fill="#faf8f2"/>
+  <rect x="666" width="374" height="338" fill="#19382f"/>
+  <path d="M0 338.5H1040M666.5 339V546" fill="none" stroke="#d4d7cb"/>
+
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#526057">
+    <text x="34" y="39">Primary logo</text>
+    <text x="700" y="39" fill="#d2dfd3">Compact mark</text>
+    <text x="34" y="378">Monogram spacing</text>
+    <text x="700" y="378">Favicon sizes</text>
+  </g>
+
+  <!-- The name and descriptor stay editable as ordinary SVG text. -->
+  <g id="primary-logo" transform="translate(102 100)">
+    <use xlink:href="#monogram" transform="scale(1.55)"/>
+    <text x="173" y="97" font-family="Baskerville, 'Times New Roman', serif"
+          font-size="121" letter-spacing="-3">Crum</text>
+    <text x="180" y="141" font-family="Helvetica Neue, Arial, sans-serif"
+          font-size="24" letter-spacing="5.5">ENERGY LAW</text>
+  </g>
+  <use xlink:href="#monogram" transform="translate(766 91) scale(1.74)"
+       fill="#fcfaf4" color="#dcae8c"/>
+
+  <g id="spacing-comparison">
+    <use xlink:href="#previous-monogram" transform="translate(125 397) scale(.89)"/>
+    <use xlink:href="#monogram" transform="translate(452 397) scale(.89)"/>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="16" text-anchor="middle">
+      <text x="169.5" y="515">Previous</text>
+      <text x="496.5" y="515">Thicker C · tighter spacing</text>
+    </g>
+  </g>
+  <g id="favicon-sizes">
+    <use xlink:href="#favicon" transform="translate(746 437) scale(.16)"/>
+    <use xlink:href="#favicon" transform="translate(837 429) scale(.32)"/>
+    <use xlink:href="#favicon" transform="translate(928 421) scale(.48)"/>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="15" text-anchor="middle">
+      <text x="754" y="515">16 px</text>
+      <text x="853" y="515">32 px</text>
+      <text x="952" y="515">48 px</text>
+    </g>
+  </g>
+</svg>

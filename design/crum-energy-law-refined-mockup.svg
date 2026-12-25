@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1080" height="582" viewBox="0 0 1080 582" role="img"
+     aria-labelledby="title description" fill="#19382f" color="#4c5157">
+  <title id="title">Crum Energy Law · pine and charcoal</title>
+  <desc id="description">The primary logo combines a leaf, a transmission tower and
+    balanced scales above the name in Charter. The secondary logo nests a serif E
+    inside a C. The E's upright and foot form a charcoal L. Both designs also
+    appear on dark pine, alongside favicon studies at 16, 32 and 48 pixels.</desc>
+
+  <defs>
+    <!-- Artwork inherits pine from fill and charcoal from color. -->
+    <g id="scales-emblem">
+      <path id="leaf-finial"
+            d="M98 42C96 20 106 8 132 4C129 23 120 33 104 34
+               Q109 23 122 13Q105 21 101 42Z"/>
+
+      <!-- One silhouette with open latticework keeps the brace joints clean. -->
+      <path id="transmission-tower" fill="currentColor" fill-rule="evenodd"
+            d="M97 42H103L106.45 65H129L125 69H119L108.25 77L110.5 92
+               L127 136H120.5L117.875 129H82.125L79.5 136H73L89.5 92
+               L91.75 77L81 69H75L71 65H93.55Z
+               M86.5 69H92.95L92.15 74Z M113.5 69H107.05L107.85 74Z
+               M97.8 69H102.2L105.2 89H94.8Z
+               M94.4 94H105.6L108.6 102L100 110L91.4 102Z
+               M89.5 107L82.75 125L96.75 113.5Z
+               M110.5 107L117.25 125L103.25 113.5Z
+               M100 116.5L89.5 125H110.5Z"/>
+
+      <g id="balance">
+        <path id="beam" d="M25 45C50 56 72 54 100 39C128 54 150 56 175 45L173 52
+                           C151 62 126 59 100 46C74 59 49 62 27 52Z"/>
+        <path id="left-pan" fill-rule="evenodd"
+              d="M3 94L27 52L29 50L31 52L55 94C50.5 105 41.5 111 29 111S7.5 105 3 94Z
+                 M5.5 94L29 53L52.5 94Z"/>
+        <use id="right-pan" xlink:href="#left-pan" transform="translate(200 0) scale(-1 1)"/>
+        <path id="base" d="M70 135H130L135 141H65Z"/>
+      </g>
+    </g>
+
+    <!-- The full name remains live text in both lockups. -->
+    <text id="firm-name" font-family="Charter, 'Bitstream Charter', Georgia, serif"
+          font-size="62">Crum Energ<tspan dx="1.8">y</tspan> Law</text>
+    <g id="primary-logo">
+      <use xlink:href="#scales-emblem" transform="translate(-128 0) scale(1.28)"/>
+      <use xlink:href="#firm-name" y="246" text-anchor="middle"/>
+    </g>
+
+    <!-- All four outer terminals share the same right edge at x=92. -->
+    <g id="secondary-logo">
+      <path id="outer-c"
+            d="M92 6V19H85.5L83 14L81 12.5Q70 11.5 55 11.5
+               C29 11.5 20 22 20 46V54C20 78 29 88.5 55 88.5
+               Q70 88.5 81 87.5L83 86L85.5 80H92V94Q75 96 54 96H47
+               C19 96 5 81 5 55V45C5 19 19 4 47 4H54Q75 4 92 6Z"/>
+      <g id="inner-e">
+        <path id="leaf-terminal"
+              d="M44 26H57C68 26 77 23 92 23.5C88 34 78 39 64 35
+                 Q72 30 81 27.5Q68 29 61 32H44Z"/>
+        <path id="crossbar"
+              d="M44 46.5H61L63 45L64 40H69V59H64L63 54L61 52.5H44Z"/>
+        <path id="shared-l" fill="currentColor"
+              d="M29 26H45V67H81L83 65L85.5 58H92V73H29V68.5
+                 L34.5 68L36 66.5V32.5L34.5 31L29 30.5Z"/>
+      </g>
+    </g>
+
+    <g id="favicon">
+      <rect width="100" height="100" rx="18" fill="#19382f"/>
+      <use xlink:href="#secondary-logo" transform="translate(8.29 7) scale(.86)"
+           fill="#faf9f5" color="#bac1c5"/>
+    </g>
+  </defs>
+
+  <g id="panel">
+    <rect width="1080" height="582" fill="#faf9f5"/>
+    <rect y="372" width="690" height="210" fill="#19382f"/>
+    <path d="M690.5 0V582M691 372.5H1080" fill="none" stroke="#d8d9d3"/>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#53615b">
+      <text x="34" y="38">Primary logo</text>
+      <text x="724" y="38">Secondary logo</text>
+      <text x="34" y="411" fill="#d6dfdb">On dark pine</text>
+      <text x="724" y="411">Favicon sizes</text>
+    </g>
+  </g>
+
+  <use xlink:href="#primary-logo" transform="translate(345 58)"/>
+  <use xlink:href="#secondary-logo" transform="translate(793.82 104) scale(1.88)"/>
+
+  <g id="on-pine" fill="#faf9f5" color="#bac1c5">
+    <use xlink:href="#scales-emblem" transform="translate(48 443) scale(.60)"/>
+    <use xlink:href="#firm-name" transform="translate(189 498) scale(.61)"/>
+    <path stroke="#536a61" d="M532.5 443V532"/>
+    <use xlink:href="#secondary-logo" transform="translate(573.17 447) scale(.78)"/>
+  </g>
+  <g id="favicon-sizes">
+    <use xlink:href="#favicon" transform="translate(773 464) scale(.16)"/>
+    <use xlink:href="#favicon" transform="translate(869 456) scale(.32)"/>
+    <use xlink:href="#favicon" transform="translate(965 448) scale(.48)"/>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="15" text-anchor="middle">
+      <text x="781" y="539">16 px</text>
+      <text x="885" y="539">32 px</text>
+      <text x="989" y="539">48 px</text>
+    </g>
+  </g>
+</svg>

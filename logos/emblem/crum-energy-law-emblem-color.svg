@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="416" height="302" viewBox="-4 -3 208 151"
+     fill="#19382f" color="#4c5157" role="img" aria-labelledby="title">
+  <title id="title">Crum Energy Law · emblem</title>
+  <g id="scales-emblem">
+    <path id="leaf-finial"
+          d="M97.8 39C96.9 19 107 8 132 4C129 23 120 33 104 34
+             Q109 23 122 13Q106 20.5 101.6 39Z"/>
+
+    <!-- One silhouette with open latticework keeps the brace joints clean. -->
+    <path id="transmission-tower" fill="currentColor" fill-rule="evenodd"
+          d="M96.475 45.5H103.525L106.45 65H129L125 69H119L108.25 77L110.5 92
+             L127 136H120.5L117.875 129H82.125L79.5 136H73L89.5 92
+             L91.75 77L81 69H75L71 65H93.55Z
+             M86.5 69H92.95L92.15 74Z M113.5 69H107.05L107.85 74Z
+             M97.8 69H102.2L105.2 89H94.8Z
+             M94.4 94H105.6L108.6 102L100 110L91.4 102Z
+             M89.5 107L82.75 125L96.75 113.5Z
+             M110.5 107L117.25 125L103.25 113.5Z
+             M100 116.5L89.5 125H110.5Z"/>
+
+    <g id="balance">
+      <!-- One arm drives both sides. The gap below the rim is transparent. -->
+      <g id="left-arm">
+        <path id="beam" d="M25 45C49.1 55.6 70.41 54.13 97 40.57V47.46
+                           C72.08 59.21 48.15 61.61 27 52Z"/>
+        <path id="suspension-and-rim" fill-rule="evenodd"
+              d="M4 93L27 52L29 50L31 52L54 93H57L55.4 96H2.6L1 93Z
+                 M6.5 93L29 53L51.5 93Z"/>
+        <path id="pan" d="M5.5 98C11 107 19 111 29 111S47 107 52.5 98Z"/>
+      </g>
+      <use id="right-arm" xlink:href="#left-arm" transform="translate(200 0) scale(-1 1)"/>
+      <path id="pivot" fill-rule="evenodd"
+            d="M93.9 42.5A6.1 6.1 0 1 0 106.1 42.5A6.1 6.1 0 1 0 93.9 42.5Z
+               M97.75 42.5A2.25 2.25 0 1 0 102.25 42.5A2.25 2.25 0 1 0 97.75 42.5Z"/>
+      <path id="base" d="M70 135H130L135 141H65Z"/>
+    </g>
+  </g>
+</svg>
